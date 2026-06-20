@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Laksh — Real-time UAV World Model · CelesticLabs</title>
+    <meta
+      name="description"
+      content="Laksh is a real-time, navigable AI world model for UAV / drone defence operations — built on the Reactor LingBot generative world model. Fly an infinite, generated theatre in real time for ISR rehearsal, mission planning, and operator training."
+    />
+    <meta name="theme-color" content="#0b0c0d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="deck-grid">
+    <!-- ╔══ Command bar ══════════════════════════════════════════════╗ -->
+    <header class="cmdbar" id="top">
+      <div class="cmdbar__inner">
+        <a class="wordmark" href="#top" aria-label="Laksh home">
+          <span class="wordmark__glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z" stroke-linejoin="round" />
+              <path d="M12 7 L12 22 M12 7 L18 10.5 M12 7 L6 10.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="wordmark__text">LAKSH</span>
+          <span class="wordmark__by label-mono">by CelesticLabs</span>
+        </a>
+
+        <nav class="cmdnav" aria-label="Primary">
+          <a class="cmdnav__link label-mono" href="#overview">Overview</a>
+          <a class="cmdnav__link label-mono" href="#theatres">Theatres</a>
+          <a class="cmdnav__link label-mono" href="#performance">Performance</a>
+          <a class="cmdnav__link label-mono" href="#access">Access</a>
+        </nav>
+
+        <div class="cmd-chip" role="status" aria-label="System status nominal">
+          <span class="state-dot pulse-dot" aria-hidden="true"></span>
+          <span class="label-mono cmd-chip__label">SYSTEM&nbsp;NOMINAL</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ╔══ Hero ════════════════════════════════════════════════════╗ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true">
+          <img
+            src="assets/operation-sindoor-kashmir.jpg"
+            alt=""
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="hero__scrim"></div>
+          <div class="hero__vignette"></div>
+          <span class="scan-sweep" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="label-mono">REACTOR · LINGBOT WORLD MODEL</span>
+            <span class="hero__sep" aria-hidden="true"></span>
+            <span class="label-mono">UAV / DRONE DEFENCE GCS</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            Fly a generated world<br />in real time.
+          </h1>
+
+          <p class="hero__sub">
+            Laksh is a real-time, navigable <strong>AI world model</strong> for UAV and drone
+            defence operations. Pick a mission seed, then fly an infinite, generated theatre
+            with WASD, gamepad, or virtual sticks — for ISR rehearsal, mission planning, and
+            operator training.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#access">
+              Request access
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M3 8h9M9 4.5 12.5 8 9 11.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="#overview">See the console</a>
+          </div>
+
+          <dl class="hero__readouts" aria-label="Headline performance readouts">
+            <div class="readout">
+              <dt class="label-mono">TIME&nbsp;TO&nbsp;FIRST&nbsp;FRAME</dt>
+              <dd class="hud-readout"><span class="readout__val">1.46</span><span class="readout__unit">s</span></dd>
+            </div>
+            <div class="readout">
+              <dt class="label-mono">COMMAND&nbsp;LAND</dt>
+              <dd class="hud-readout"><span class="readout__val">~0.6</span><span class="readout__unit">s / Δ1 chunk</span></dd>
+            </div>
+            <div class="readout">
+              <dt class="label-mono">EFFECTIVE&nbsp;THROUGHPUT</dt>
+              <dd class="hud-readout"><span class="readout__val">38–40</span><span class="readout__unit">fps</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__footnote">
+          <span class="label-mono">FIG. 01 — OP&nbsp;SINDOOR · KASHMIR HIGH RECON · THIRD-PERSON CHASE · GENERATED TRAINING WORLD</span>
+        </div>
+      </section>
+
+      <!-- ╔══ What it is ══════════════════════════════════════════════╗ -->
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="section__head">
+          <span class="label-mono section__index">01 / OVERVIEW</span>
+          <h2 class="section__title" id="overview-title">A monitoring room, not a video game.</h2>
+        </div>
+
+        <div class="overview">
+          <div class="overview__prose">
+            <p>
+              The operator picks a fixed mission <em>seed</em> frame and the Reactor LingBot
+              generative world model renders an infinite, coherent theatre around it — streamed
+              over WebRTC. There is no pre-built map and no level geometry: the world is
+              generated chunk by chunk as you fly it, and a fixed seed reproduces the same
+              theatre run after run.
+            </p>
+            <p>
+              Every input is a persistent, chunk-quantised command compiled down to the model's
+              control primitives. Sub-second interaction is engineered, not assumed — through
+              command coalescing, client-side kinematic prediction, an in-tab JWT cache, and
+              fixed-seed world persistence. The HUD reacts to <em>input</em> at 60&nbsp;Hz while
+              the generated feed catches up roughly one chunk later.
+            </p>
+            <p>
+              Laksh runs edge-to-edge in the browser and ships as a native desktop application
+              via Tauri — the same ground control station, armed only when the operator
+              knowingly enters the billed warm state.
+            </p>
+          </div>
+
+          <ul class="specstrip" aria-label="Platform specification">
+            <li class="specstrip__row">
+              <span class="label-mono">ENGINE</span>
+              <span class="specstrip__val">Reactor · LingBot</span>
+            </li>
+            <li class="specstrip__row">
+              <span class="label-mono">TRANSPORT</span>
+              <span class="specstrip__val">WebRTC · sub-1s</span>
+            </li>
+            <li class="specstrip__row">
+              <span class="label-mono">SURFACE</span>
+              <span class="specstrip__val">In-browser + Tauri desktop</span>
+            </li>
+            <li class="specstrip__row">
+              <span class="label-mono">FEED</span>
+              <span class="specstrip__val">1664×960 · generated world</span>
+            </li>
+            <li class="specstrip__row">
+              <span class="label-mono">CONTROL</span>
+              <span class="specstrip__val">WASD · gamepad · virtual sticks</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ╔══ Mission theatres ════════════════════════════════════════╗ -->
+      <section class="section section--theatres" id="theatres" aria-labelledby="theatres-title">
+        <div class="section__head">
+          <span class="label-mono section__index">02 / MISSION THEATRES</span>
+          <h2 class="section__title" id="theatres-title">Eight seeds. Eight worlds to fly.</h2>
+          <p class="section__lede">
+            Each seed frame anchors an infinite navigable theatre. Select one, arm the feed, and
+            the world generates around your flight path.
+          </p>
+        </div>
+
+        <div class="gallery" id="gallery"><!-- populated from manifest by app.js, with static fallback below --></div>
+
+        <p class="theatres__note label-mono" id="theatres-note">
+          All theatres are fictional / representational training worlds for an AI world-model demo.
+        </p>
+      </section>
+
+      <!-- ╔══ Performance ═════════════════════════════════════════════╗ -->
+      <section class="section section--perf" id="performance" aria-labelledby="perf-title">
+        <div class="section__head">
+          <span class="label-mono section__index">03 / PERFORMANCE</span>
+          <h2 class="section__title" id="perf-title">Built for responsiveness.</h2>
+          <p class="section__lede">
+            Honest numbers, measured live against the Reactor platform — not nominal specs. The
+            full sweep cost ~$0.21 of GPU time.
+          </p>
+        </div>
+
+        <div class="metrics">
+          <article class="metric">
+            <span class="label-mono metric__label">TIME TO FIRST FRAME</span>
+            <span class="metric__value hud-readout">1.46<span class="metric__unit">s</span></span>
+            <span class="metric__note">From <code>start</code> to first frame; first chunk complete at ~1.06&nbsp;s.</span>
+          </article>
+          <article class="metric">
+            <span class="label-mono metric__label">COMMAND&nbsp;→&nbsp;VISIBLE</span>
+            <span class="metric__value hud-readout">~0.6<span class="metric__unit">s</span></span>
+            <span class="metric__note">Coalescer engage-flush cut command land from Δ2 (~1.41&nbsp;s) to ~Δ1 chunk.</span>
+          </article>
+          <article class="metric">
+            <span class="label-mono metric__label">CHUNK CADENCE</span>
+            <span class="metric__value hud-readout">597<span class="metric__unit">ms p50</span></span>
+            <span class="metric__note">Inter-chunk heartbeat; p95 854&nbsp;ms. The control clock for command flushing.</span>
+          </article>
+          <article class="metric">
+            <span class="label-mono metric__label">EFFECTIVE THROUGHPUT</span>
+            <span class="metric__value hud-readout">38–40<span class="metric__unit">fps</span></span>
+            <span class="metric__note">Measured live — above the 16&nbsp;fps nominal; interframe jitter ~19&nbsp;ms.</span>
+          </article>
+          <article class="metric">
+            <span class="label-mono metric__label">SEED REPRODUCIBILITY</span>
+            <span class="metric__value hud-readout">2.8<span class="metric__unit">× separation</span></span>
+            <span class="metric__note">Same-seed frame MAD 1.49 vs 4.2 cross-seed — fixed seed reproduces the world.</span>
+          </article>
+          <article class="metric">
+            <span class="label-mono metric__label">TOKEN MINT (CACHED)</span>
+            <span class="metric__value hud-readout">680<span class="metric__unit">ms p50</span></span>
+            <span class="metric__note">In-tab JWT cache (6&nbsp;h TTL) removes the re-mint hit on every authenticated hop.</span>
+          </article>
+        </div>
+
+        <ul class="perf-levers" aria-label="Responsiveness techniques">
+          <li><span class="dot" aria-hidden="true"></span>Command coalescing — last-write-wins, flushed at chunk cadence with immediate engage.</li>
+          <li><span class="dot" aria-hidden="true"></span>Client-side kinematic prediction — HUD reacts to input at 60&nbsp;Hz, reconciles to ground truth.</li>
+          <li><span class="dot" aria-hidden="true"></span>In-tab JWT cache — secret stays server-only; only the short-lived token is reused.</li>
+          <li><span class="dot" aria-hidden="true"></span>Fixed-seed world persistence — <code>FIXED_SEED = 42</code> reproduces a theatre on demand.</li>
+        </ul>
+      </section>
+
+      <!-- ╔══ Access ══════════════════════════════════════════════════╗ -->
+      <section class="section section--access" id="access" aria-labelledby="access-title">
+        <div class="access">
+          <div class="access__copy">
+            <span class="label-mono section__index">04 / ACCESS</span>
+            <h2 class="section__title" id="access-title">Request an operator briefing.</h2>
+            <p>
+              Laksh is in alpha with CelesticLabs. Access is granted per-operator for evaluation,
+              ISR rehearsal, and training programs. No live key is issued from this page.
+            </p>
+            <div class="access__cta">
+              <a class="btn btn--primary" href="mailto:laksh@celesticlabs.org?subject=Laksh%20access%20request">Request access</a>
+              <a class="btn btn--ghost" href="#theatres">Browse theatres</a>
+            </div>
+          </div>
+
+          <div class="access__panel panel">
+            <div class="access__panel-head">
+              <span class="label-mono">DEPLOYMENT&nbsp;PROFILE</span>
+              <span class="state-dot" aria-hidden="true"></span>
+            </div>
+            <dl class="kv">
+              <div class="kv__row"><dt class="label-mono">AVAILABILITY</dt><dd>Alpha · invite</dd></div>
+              <div class="kv__row"><dt class="label-mono">PLATFORMS</dt><dd>Web · macOS · Windows · Linux</dd></div>
+              <div class="kv__row"><dt class="label-mono">BILLING MODEL</dt><dd>GPU warm-state only · armed on demand</dd></div>
+              <div class="kv__row"><dt class="label-mono">CONCURRENCY</dt><dd>5 live sessions / model</dd></div>
+              <div class="kv__row"><dt class="label-mono">CLASSIFICATION</dt><dd>Training / representational</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ╔══ Footer ════════════════════════════════════════════════════╗ -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="wordmark__text footer__mark">LAKSH</span>
+          <span class="label-mono">CelesticLabs Pvt. Ltd. · <span id="year">2026</span></span>
+        </div>
+        <p class="footer__disclaimer">
+          All theatres are FICTIONAL training worlds for an AI world-model demo. AI-generated
+          assets are project-owned and do not depict real operations, units, or events.
+          Stock-photo seeds are used under the Unsplash License.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
